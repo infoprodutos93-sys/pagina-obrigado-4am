@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oferta Especial — 4:00 AM | MENTE DE ELITE</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-soft: #0d1420;
+      --card: #101826;
+      --card-2: #111c2d;
+      --text: #eef4ff;
+      --muted: #b9c6dc;
+      --line: rgba(119, 168, 255, 0.18);
+      --blue: #2980B9;
+      --blue-2: #5fb6ff;
+      --accent: #9dd7ff;
+      --success: #7ed6a3;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --radius: 22px;
+      --max: 1140px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top, rgba(41, 128, 185, 0.22), transparent 30%),
+        linear-gradient(180deg, #060910 0%, #0a1019 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .notice {
+      background: linear-gradient(90deg, rgba(41,128,185,.18), rgba(95,182,255,.08));
+      border-bottom: 1px solid rgba(95,182,255,.16);
+      color: #eaf6ff;
+      font-size: 15px;
+      text-align: center;
+      padding: 14px 18px;
+      letter-spacing: .1px;
+    }
+
+    .notice strong { color: white; }
+
+    .hero {
+      padding: 46px 0 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .mini-badge {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 auto 14px;
+      max-width: 900px;
+      text-align: center;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.04;
+      letter-spacing: -1.4px;
+    }
+
+    .lead {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: clamp(18px, 2.2vw, 22px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 38px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(16,24,38,.96), rgba(10,17,28,.96));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .product-visual {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      padding: 28px;
+    }
+
+    .glow {
+      position: absolute;
+      inset: auto auto 12% 50%;
+      width: 360px;
+      height: 360px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(95,182,255,.36) 0%, rgba(95,182,255,.14) 28%, rgba(95,182,255,0) 70%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .book {
+      position: relative;
+      width: min(100%, 360px);
+      aspect-ratio: 2 / 3;
+      margin: 12px auto 0;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(5,11,18,.95), rgba(8,16,26,.98)),
+        radial-gradient(circle at center, rgba(95,182,255,.16), transparent 40%);
+      border: 1px solid rgba(157,215,255,.18);
+      box-shadow: 0 25px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.03);
+      overflow: hidden;
+    }
+
+    .book::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(157,215,255,.16);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .book::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(95,182,255,.38), rgba(95,182,255,.02) 26%, transparent 36%),
+        linear-gradient(90deg, rgba(255,255,255,.03), transparent 14%, transparent 86%, rgba(255,255,255,.02));
+      pointer-events: none;
+    }
+
+    .book-inner {
+      position: absolute;
+      inset: 0;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .book-top {
+      text-align: center;
+    }
+
+    .book-kicker {
+      color: #89cfff;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .book-title {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: .95;
+      letter-spacing: 8px;
+      font-weight: 900;
+    }
+
+    .book-sub {
+      margin-top: 12px;
+      color: #d9e7fb;
+      font-size: 16px;
+      letter-spacing: .4px;
+    }
+
+    .book-scene {
+      position: relative;
+      height: 255px;
+      margin: 8px 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(6,12,20,0), rgba(6,12,20,.12)),
+        radial-gradient(circle at 50% 18%, rgba(108,196,255,.35), transparent 18%),
+        linear-gradient(180deg, rgba(14,32,56,.55) 0%, rgba(8,17,28,.2) 36%, rgba(4,8,14,0.2) 100%);
+      border: 1px solid rgba(157,215,255,.12);
+    }
+
+    .clock {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      border: 2px solid rgba(157,215,255,.28);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+
+    .clock::before,
+    .clock::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: bottom center;
+      background: rgba(213,240,255,.82);
+      border-radius: 999px;
+    }
+
+    .clock::before {
+      width: 3px;
+      height: 64px;
+      transform: translate(-50%, -100%) rotate(20deg);
+    }
+
+    .clock::after {
+      width: 2px;
+      height: 84px;
+      transform: translate(-50%, -100%) rotate(-52deg);
+    }
+
+    .clock-center {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dff4ff;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 16px rgba(157,215,255,.8);
+    }
+
+    .city-line {
+      position: absolute;
+      bottom: 58px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(157,215,255,.55), transparent);
+    }
+
+    .building {
+      position: absolute;
+      bottom: 60px;
+      background: linear-gradient(180deg, rgba(17,28,45,.1), rgba(20,39,65,.85));
+      border: 1px solid rgba(157,215,255,.08);
+      box-shadow: inset 0 0 22px rgba(95,182,255,.04);
+    }
+
+    .building.b1 { left: 18px; width: 58px; height: 92px; }
+    .building.b2 { left: 86px; width: 38px; height: 140px; }
+    .building.b3 { right: 88px; width: 48px; height: 118px; }
+    .building.b4 { right: 22px; width: 64px; height: 168px; }
+
+    .mist {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 40px;
+      height: 90px;
+      background: radial-gradient(circle at 50% 50%, rgba(95,182,255,.28), rgba(95,182,255,.05) 46%, transparent 72%);
+      filter: blur(8px);
+    }
+
+    .platform {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      width: 176px;
+      height: 8px;
+      transform: translateX(-50%);
+      background: rgba(217,231,251,.34);
+      box-shadow: 0 0 18px rgba(95,182,255,.25);
+    }
+
+    .platform::before,
+    .platform::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      width: 2px;
+      height: 44px;
+      background: rgba(217,231,251,.28);
+    }
+
+    .platform::before { left: 18px; }
+    .platform::after { right: 18px; }
+
+    .figure {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      width: 18px;
+      height: 54px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(5,8,13,.95), rgba(2,4,8,1));
+      border-radius: 10px 10px 4px 4px;
+      box-shadow: 0 0 30px rgba(95,182,255,.16);
+    }
+
+    .figure::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 0;
+      top: -14px;
+      border-radius: 50%;
+      background: rgba(2,4,8,.96);
+    }
+
+    .book-brand {
+      text-align: center;
+      color: #9dd7ff;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .offer-box {
+      padding: 28px;
+    }
+
+    .price-line {
+      display: inline-block;
+      background: rgba(126,214,163,.12);
+      border: 1px solid rgba(126,214,163,.22);
+      color: #bff1d2;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.06;
+      letter-spacing: -.8px;
+    }
+
+    .offer-box p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .bullet-list {
+      margin: 22px 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .bullet {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(157,215,255,.1);
+      border-radius: 16px;
+    }
+
+    .bullet .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 14px;
+      background: linear-gradient(180deg, var(--blue-2), var(--blue));
+      box-shadow: 0 8px 18px rgba(41,128,185,.28);
+    }
+
+    .bullet strong { display: block; margin-bottom: 2px; }
+
+    .cta-card {
+      padding: 24px;
+      margin-top: 24px;
+      background: linear-gradient(180deg, rgba(41,128,185,.12), rgba(255,255,255,.02));
+      border: 1px solid rgba(95,182,255,.16);
+      border-radius: 18px;
+    }
+
+    .cta-card p {
+      margin-bottom: 18px;
+      font-size: 16px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .trust {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(157,215,255,.1);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .trust strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      max-width: 780px;
+      margin: 0 auto 16px;
+      text-align: center;
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -.8px;
+    }
+
+    .section-sub {
+      max-width: 790px;
+      margin: 0 auto 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .benefits-grid,
+    .reason-grid,
+    .faq {
+      display: grid;
+      gap: 18px;
+    }
+
+    .benefits-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .reason-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefit,
+    .reason,
+    .faq-item,
+    .quote {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(16,24,38,.94), rgba(9,14,22,.95));
+      border: 1px solid rgba(157,215,255,.1);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .benefit-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, var(--blue-2), var(--blue));
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 10px 20px rgba(41,128,185,.25);
+    }
+
+    .benefit h3,
+    .reason h3,
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .benefit p,
+    .reason p,
+    .faq-item p,
+    .quote p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .quote {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(41,128,185,.14), rgba(255,255,255,.02));
+    }
+
+    .quote p {
+      font-size: 22px;
+      line-height: 1.45;
+      color: #edf5ff;
+    }
+
+    .quote strong {
+      margin-top: 14px;
+      color: #9dd7ff;
+      letter-spacing: .3px;
+    }
+
+    .faq {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .final-cta {
+      margin: 36px auto 0;
+      max-width: 880px;
+      padding: 30px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(16,24,38,.96), rgba(10,17,28,.98));
+      border: 1px solid rgba(95,182,255,.16);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .final-cta h2 { margin-bottom: 12px; }
+    .final-cta p {
+      color: var(--muted);
+      font-size: 18px;
+      margin: 0 0 18px;
+    }
+
+    .foot-note {
+      margin-top: 18px;
+      color: #8ea0bc;
+      font-size: 14px;
+    }
+
+    #kiwify-upsell-LgfMUin button {
+      width: 100%;
+      max-width: 560px;
+      min-height: 64px;
+      box-shadow: 0 16px 34px rgba(41,128,185,.32);
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    }
+
+    #kiwify-upsell-LgfMUin button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 40px rgba(41,128,185,.38);
+      opacity: .98;
+    }
+
+    #kiwify-upsell-cancel-trigger-LgfMUin {
+      color: #b9c6dc !important;
+      opacity: .9;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split,
+      .benefits-grid,
+      .reason-grid,
+      .faq,
+      .trust-row {
+        grid-template-columns: 1fr;
+      }
+
+      .product-visual { min-height: 460px; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .hero { padding-top: 30px; }
+      .offer-box,
+      .product-visual,
+      .benefit,
+      .reason,
+      .faq-item,
+      .quote,
+      .final-cta { padding: 20px; }
+      .book { width: min(100%, 300px); }
+      .book-title { letter-spacing: 5px; }
+      .lead, .section-sub, .final-cta p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice">
+    <strong>Oferta especial liberada agora:</strong><br>
+    Adicione <strong>4:00 AM — A Rotina dos 1%</strong> e descubra como transformar o início da manhã em uma vantagem estratégica, com mais foco, disciplina e direção.
+  </div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge-row">
+        <div class="mini-badge">Compra confirmada</div>
+        <div class="mini-badge">Acesso liberado</div>
+        <div class="mini-badge">Oferta única nesta página</div>
+      </div>
+
+      <h1>Antes de entrar na área de membros, existe um complemento que pode multiplicar a força da sua rotina.</h1>
+      <p class="lead">Você já garantiu o <strong>Código Pineal</strong>. Agora, se quiser ir além, este material mostra como transformar o começo do seu dia em um espaço de comando mental, silêncio estratégico e execução elevada.</p>
+
+      <div class="hero-grid">
+        <div class="card product-visual">
+          <div class="glow"></div>
+          <div class="book" aria-label="Capa ilustrativa do produto 4:00 AM">
+            <div class="book-inner">
+              <div class="book-top">
+                <div class="book-kicker">MENTE DE ELITE</div>
+                <h2 class="book-title">4:00 AM</h2>
+                <div class="book-sub">A rotina dos 1%</div>
+              </div>
+
+              <div class="book-scene">
+                <div class="clock"></div>
+                <div class="clock-center"></div>
+                <div class="building b1"></div>
+                <div class="building b2"></div>
+                <div class="building b3"></div>
+                <div class="building b4"></div>
+                <div class="mist"></div>
+                <div class="city-line"></div>
+                <div class="platform"></div>
+                <div class="figure"></div>
+              </div>
+
+              <div class="book-brand">MENTE DE ELITE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card offer-box">
+          <div class="price-line">Oferta complementar por apenas R$ 15</div>
+          <h2>Transforme suas primeiras horas em vantagem estratégica.</h2>
+          <p>Enquanto a maioria começa o dia no impulso, este guia te entrega uma estrutura simples para iniciar a manhã com mais presença, disciplina, clareza e direção.</p>
+          <p>É o complemento ideal para quem não quer apenas entender o processo mental — mas também quer <strong>organizar a própria execução diária</strong>.</p>
+
+          <div class="bullet-list">
+            <div class="bullet">
+              <div class="icon">✓</div>
+              <div><strong>Ritual matinal com intenção</strong>Um começo de dia mais limpo, silencioso e focado.</div>
+            </div>
+            <div class="bullet">
+              <div class="icon">✓</div>
+              <div><strong>Mais clareza antes do caos</strong>Saiba como criar um bloco inicial de comando mental antes das distrações.</div>
+            </div>
+            <div class="bullet">
+              <div class="icon">✓</div>
+              <div><strong>Disciplina aplicável</strong>Um guia direto para sair da teoria e transformar intenção em execução.</div>
+            </div>
+          </div>
+
+          <div class="cta-card">
+            <p><strong>Adicione agora o 4:00 AM — A Rotina dos 1%</strong> e receba acesso imediato junto com sua compra. É uma oferta liberada apenas nesta etapa.</p>
+
+            <div style="text-align:center" id="kiwify-upsell-LgfMUin" data-upsell-url="" data-downsell-url="">
+              <button id="kiwify-upsell-trigger-LgfMUin" style="background-color:#2980B9;padding:12px 16px;cursor:pointer;color:#FFFFFF;font-weight:600;border-radius:4px;border:1px solid #2980B9;font-size:20px;">Sim, quero adicionar 4:00 AM por apenas R$ 15!</button>
+              <div id="kiwify-upsell-cancel-trigger-LgfMUin" style="margin-top:1rem;cursor:pointer;font-size:16px;text-decoration:underline;font-family:sans-serif;">Não, vou seguir sem essa oferta</div>
+            </div>
+            <script src="https://snippets.kiwify.com/upsell/upsell.min.js"></script>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust"><strong>Acesso imediato</strong>Você recebe o material logo após aceitar a oferta.</div>
+            <div class="trust"><strong>Complemento ideal</strong>Perfeito para aprofundar a aplicação prática do que você já comprou.</div>
+            <div class="trust"><strong>Decisão simples</strong>Ou você adiciona agora por R$ 15, ou segue para a área de membros normalmente.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">O que você vai encontrar em <em>4:00 AM — A Rotina dos 1%</em></h2>
+      <p class="section-sub">Este não é um material sobre acordar cedo por acordar. É sobre usar o começo da manhã como uma vantagem invisível para pensar melhor, agir com mais intenção e reduzir o caos do restante do dia.</p>
+
+      <div class="benefits-grid">
+        <div class="benefit">
+          <div class="benefit-number">1</div>
+          <h3>Silêncio estratégico</h3>
+          <p>Aprenda a construir um espaço inicial de clareza antes que mensagens, notificações e urgências tomem conta da sua atenção.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-number">2</div>
+          <h3>Direção antes da pressão</h3>
+          <p>Descubra como começar o dia com decisão, foco e prioridades claras, sem cair no modo automático logo nas primeiras horas.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-number">3</div>
+          <h3>Execução mais limpa</h3>
+          <p>Crie uma rotina simples que favorece constância, presença e ação deliberada, em vez de distração e reatividade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reason-grid">
+        <div class="reason">
+          <h3>Por que esse complemento faz sentido agora?</h3>
+          <p>Porque você já deu o primeiro passo comprando o Código Pineal. Agora, o 4:00 AM entra como a ponte entre consciência e execução: ele te mostra como aplicar presença e foco logo na abertura do dia.</p>
+        </div>
+        <div class="reason">
+          <h3>O que muda na prática?</h3>
+          <p>Você passa a ter uma estrutura clara para começar com mais força mental, menos dispersão e maior sensação de direção. Isso reduz ruído e melhora a qualidade das suas decisões.</p>
+        </div>
+        <div class="reason">
+          <h3>Preciso acordar exatamente às 4:00?</h3>
+          <p>Não. O ponto central do material é a lógica da rotina estratégica, não um número fixo. A ideia é usar as primeiras horas com inteligência, intenção e consistência.</p>
+        </div>
+        <div class="reason">
+          <h3>Por que aproveitar agora?</h3>
+          <p>Porque essa oferta aparece neste momento como um complemento direto da compra principal. É a forma mais simples de sair daqui com um sistema mais completo por um valor baixo.</p>
+        </div>
+      </div>
+
+      <div class="quote">
+        <p>“Quem domina o começo do dia, normalmente domina melhor a própria atenção ao longo de todo o resto.”</p>
+        <strong>MENTE DE ELITE</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Perguntas rápidas antes de decidir</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Como vou receber?</h3>
+          <p>Ao aceitar a oferta, você segue normalmente para a área de membros e recebe o acesso ao material complementar junto com a sua compra.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Esse material substitui o Código Pineal?</h3>
+          <p>Não. Ele complementa. O Código Pineal trabalha clareza, foco e presença; o 4:00 AM aprofunda a rotina prática para aplicar isso no início do dia.</p>
+        </div>
+        <div class="faq-item">
+          <h3>É leitura rápida ou teórica demais?</h3>
+          <p>É um material objetivo, pensado para leitura simples e aplicação direta. A proposta é gerar ação, não complicação.</p>
+        </div>
+        <div class="faq-item">
+          <h3>E se eu não quiser agora?</h3>
+          <p>Sem problema. Você pode recusar e seguir normalmente para sua área de membros. Mas esta condição aparece apenas neste momento da jornada.</p>
+        </div>
+      </div>
+
+      <div class="final-cta">
+        <h2>Seu acesso principal já está garantido. Agora você decide se quer completar esse sistema por apenas R$ 15.</h2>
+        <p>Se a sua intenção é sair do automático com mais clareza, então vale a pena acrescentar um guia feito para transformar o início da manhã em uma vantagem real.</p>
+
+        <div style="text-align:center" id="kiwify-upsell-LgfMUin-2" data-upsell-url="" data-downsell-url="">
+          <button id="kiwify-upsell-trigger-LgfMUin-2" onclick="document.getElementById('kiwify-upsell-trigger-LgfMUin').click()" style="background-color:#2980B9;padding:14px 22px;cursor:pointer;color:#FFFFFF;font-weight:700;border-radius:8px;border:1px solid #2980B9;font-size:22px;box-shadow:0 16px 34px rgba(41,128,185,.32);">Sim, quero adicionar 4:00 AM por apenas R$ 15!</button>
+          <div id="kiwify-upsell-cancel-trigger-LgfMUin-2" onclick="document.getElementById('kiwify-upsell-cancel-trigger-LgfMUin').click()" style="margin-top:1rem;cursor:pointer;font-size:16px;text-decoration:underline;font-family:sans-serif;color:#b9c6dc;">Não, vou seguir sem essa oferta</div>
+        </div>
+
+        <div class="foot-note">Oferta complementar • acesso imediato • redirecionamento normal para a área de membros após a decisão</div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
